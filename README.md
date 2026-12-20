@@ -1,8 +1,32 @@
 # Casio ABL-100WE Reverse Engineering
 
-Reverse engineering and modification research on the **Casio ABL-100WE (Module 3565)**.
+Reverse engineering and modification research on the **Casio ABL-100WE (Module 3565)**, a retro digital watch with a Bluetooth Low Energy (BLE) radio.
 
-> Goal: preserve the retro digital-watch experience while exploring whether phone notifications (call / KakaoTalk / SMS) can be distinguished through BLE, custom firmware, or an external low-power coprocessor.
+> Goal: keep the retro digital-watch experience while finding out whether phone notifications (call / KakaoTalk / SMS) can be told apart through BLE, custom firmware, or an external low-power coprocessor.
+
+## Summary
+
+| | |
+|---|---|
+| **Question** | Can a stock Casio ABL-100WE signal different kinds of phone notifications without losing its retro design? |
+| **Approach** | External BLE reconnaissance first, then physical teardown, then chip identification from datasheets, with every claim tracked as observation, inference, or hypothesis |
+| **Main finding so far** | The BLE SoC is a **Renesas/Dialog DA14531** (Arm Cortex-M0+), not the Nordic nRF52 I first assumed. The stock GATT table shows no notification characteristic of the kind used by notification-capable Casio models. |
+| **Status** | Hardware architecture identified. Firmware boot path and debug (SWD) accessibility are still unknown. |
+| **Next step** | Non-destructive test-pad mapping and logic-analyzer capture of boot-time traffic before any debugger connection |
+
+## What I did
+
+- **BLE reconnaissance:** enumerated the watch's GATT services and characteristics with a BLE client on iPhone (nRF Connect), found the Casio proprietary service `26EB000D-...`, and compared it with public Casio protocol work (`gshock_api`, Gadgetbridge). See [`docs/02-ble-recon.md`](docs/02-ble-recon.md) and [`ble/gatt-map.md`](ble/gatt-map.md).
+- **Teardown:** opened the watch down to the PCB and LCD stack, documented the zebra-connector LCD contact and the mechanical stack-up, and worked through reassembly failures. See [`docs/03-teardown.md`](docs/03-teardown.md).
+- **Chip identification:** read the package marking `531 / 549 / AE` on the PCB and matched marking, package, and crystal layout to the DA14531 datasheet. See [`docs/04-chip-identification.md`](docs/04-chip-identification.md).
+- **Hypothesis tracking:** kept a log of seven hypotheses and how each was strengthened, weakened, or disproven by new evidence. See [`docs/05-hypothesis-log.md`](docs/05-hypothesis-log.md).
+- **Safe next-step plan:** ordered the remaining experiments from least to most invasive and excluded irreversible operations (mass erase, OTP writes) until the original state is documented. See [`docs/06-next-steps.md`](docs/06-next-steps.md).
+
+Tools on hand: iPhone BLE client, multimeter, 8-channel 24 MHz logic analyzer, FT232RL USB-UART board, CH341A programmer with 1.8 V adapter.
+
+A Korean write-up of the first stage is in [`blog/episode-01.md`](blog/episode-01.md) and on my blog (https://blog.naver.com/useryim/224397729672).
+
+*All observations, measurements, teardown, and photographs are my own. The English documentation was organized from my notes with the help of an AI assistant.*
 
 ## Project status
 
