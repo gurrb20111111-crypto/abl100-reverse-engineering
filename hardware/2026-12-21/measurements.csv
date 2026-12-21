@@ -1,0 +1,21 @@
+seq,stage,instrument,mode_or_range,red_or_signal,black_or_reference,display_or_result,unit,source,interpretation
+01,external holder,DT9205A,DC 20 V,holder positive,holder negative,3.07,V,photo,two cells in series before connection to the watch
+02,early contact check,DT9205A,continuity,unknown,unknown,beep,,reported,probe pair missing from record
+03,original CR2016 in detached frame,DT9205A,DC 20 V,F1,F2,-2.49,V,photo,F1 lower than F2
+04,original CR2016 reversed probes,DT9205A,DC 20 V,F2,F1,2.5,V,reported,approximate sign reversal
+05,detached board,DT9205A,DC 20 V,P1,P2,-0.17,V,photo,origin undetermined
+06,detached board,DT9205A,200 ohm,P1,P2,1,,photo,overrange indication or poor contact - exclude from numeric analysis
+07,first lead check,DT9205A,low resistance range,red tip,black tip,1,,reported,inconclusive - repeated on a different range
+08,detached board,DT9205A,20 kohm,P1,P2,14.71,kohm,photo,in-circuit reading at this polarity
+09,lead check,DT9205A,20 kohm,red tip,black tip,0.01,kohm,reported,coarse check only
+10,temporary power hookup,DT9205A,DC voltage,board positive candidate,board negative candidate,0.00,V,reported,initial transient and blank display also reported - cause unknown
+11,source recheck,DT9205A,DC 20 V,holder positive,holder negative,3,V,reported,approximate
+12,extension recheck,DT9205A,DC 20 V,free positive lead,free negative lead,3,V,reported,approximate - leads separated from PCB
+13,board recheck,DT9205A,DC voltage,P2,P1,3,V,reported,approximate - stability and current unknown
+14,frame side spring,DT9205A,continuity,side spring and F1,polarity unrecorded,no beep,,reported,common contact unresolved
+15,frame side spring,DT9205A,continuity,side spring and F2,polarity unrecorded,no beep,,reported,common contact unresolved
+16,four edge candidates,DT9205A,DC voltage,each candidate,P1,3.0,V,reported,approximate group result with external power
+17,four edge candidates,DT9205A,20 kohm,each candidate,P2,19,kohm,reported,approximate group result - unit inferred from instructed range with power removed
+18,graphite trial,DT9205A,200 kohm,graphite,graphite,170,kohm,reported,unit inferred from selected range - no verified use on board
+19,graphite trial,DT9205A,unknown,graphite,graphite,0.8,,reported,range and unit unavailable - discarded
+20,disconnected capture,nanoDLA v1.2,1 MHz / 5 M samples,D0,no watch connection,HIGH,,screenshot and wiring correction,excluded from watch evidence

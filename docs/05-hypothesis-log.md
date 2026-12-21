@@ -44,6 +44,8 @@ Package and marking alone are insufficient for functional identification.
 
 The reassembly problems observed so far are consistent with mechanical alignment and LCD pressure/contact issues. No irreversible electrical failure has been demonstrated.
 
+**21 December 2026 update.** A reported 0.00 V prompted separate checks at the holder, free leads and board. The later reading was about 3 V at the candidate board contacts. The analyzer had no connection to the watch during the recorded HIGH. Neither result settles H7. See the [bench log](07-bench-log-2026-12-21.md).
+
 ## Current architecture hypothesis
 
 The strongest working model is:

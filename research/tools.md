@@ -4,8 +4,8 @@ The current tool set is sufficient for several useful non-destructive experiment
 
 ## Available
 
-- multimeter
-- 8-channel 24 MHz logic analyzer
+- DT9205A digital multimeter
+- MuseLab nanoDLA v1.2, 8 channels, up to 24 MHz, with PulseView on Windows
 - FT232RL USB-UART board
 - CH341A SPI/I2C programmer
 - 1.8 V flash adapter
@@ -15,11 +15,11 @@ The current tool set is sufficient for several useful non-destructive experiment
 
 ### Multimeter
 
-First priority. Use continuity mode to map exposed pads to DA14531 package pins and known rails.
+[Bench measurements](../hardware/2026-12-21/measurements.csv) cover DC voltage, continuity checks and in-circuit resistance. Disconnect all sources before resistance or continuity measurements. The pad-to-pin map remains open.
 
 ### Logic analyzer
 
-High-value next step. Observe candidate lines during power-up to detect UART/SPI-like traffic and possible host-loaded firmware transfer.
+Configured at 1 MHz for 5 M samples in the [first bench session](../docs/07-bench-log-2026-12-21.md). Verify the input against known levels and establish stable contact before looking for activity at power-up.
 
 ### FT232RL
 

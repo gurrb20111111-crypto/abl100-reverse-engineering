@@ -9,20 +9,21 @@ Reverse engineering and modification research on the **Casio ABL-100WE (Module 3
 | | |
 |---|---|
 | **Question** | Can a stock Casio ABL-100WE signal different kinds of phone notifications without losing its retro design? |
-| **Approach** | External BLE reconnaissance first, then physical teardown, then chip identification from datasheets, with every claim tracked as observation, inference, or hypothesis |
+| **Approach** | External BLE reconnaissance first, then physical teardown, then chip identification and bench measurements. I track observations separately from inferences and hypotheses. |
 | **Main finding so far** | The BLE SoC is a **Renesas/Dialog DA14531** (Arm Cortex-M0+), not the Nordic nRF52 I first assumed. The stock GATT table shows no notification characteristic of the kind used by notification-capable Casio models. |
-| **Status** | Hardware architecture identified. Firmware boot path and debug (SWD) accessibility are still unknown. |
-| **Next step** | Non-destructive test-pad mapping and logic-analyzer capture of boot-time traffic before any debugger connection |
+| **Status** | I measured about 3 V across the candidate supply pads on the detached board. Processor activity and BLE reconnection after teardown remain unverified. |
+| **Next step** | Verify the analyzer against known levels, secure the probes and record a repeatable signal from the board. |
 
 ## What I did
 
 - **BLE reconnaissance:** enumerated the watch's GATT services and characteristics with a BLE client on iPhone (nRF Connect), found the Casio proprietary service `26EB000D-...`, and compared it with public Casio protocol work (`gshock_api`, Gadgetbridge). See [`docs/02-ble-recon.md`](docs/02-ble-recon.md) and [`ble/gatt-map.md`](ble/gatt-map.md).
 - **Teardown:** opened the watch down to the PCB and LCD stack, documented the zebra-connector LCD contact and the mechanical stack-up, and worked through reassembly failures. See [`docs/03-teardown.md`](docs/03-teardown.md).
 - **Chip identification:** read the package marking `531 / 549 / AE` on the PCB and matched marking, package, and crystal layout to the DA14531 datasheet. See [`docs/04-chip-identification.md`](docs/04-chip-identification.md).
+- **Bench measurements (21 December 2026).** I checked battery polarity with a DT9205A, traced an intermittent voltage reading through a temporary supply and compared four possible button contacts. I excluded a steady HIGH trace after confirming that the watch was disconnected. [Bench log](docs/07-bench-log-2026-12-21.md) · [한국어 기록](docs/07-bench-log-2026-12-21.ko.md) · [Measurements](hardware/2026-12-21/measurements.csv)
 - **Hypothesis tracking:** kept a log of seven hypotheses and how each was strengthened, weakened, or disproven by new evidence. See [`docs/05-hypothesis-log.md`](docs/05-hypothesis-log.md).
 - **Safe next-step plan:** ordered the remaining experiments from least to most invasive and excluded irreversible operations (mass erase, OTP writes) until the original state is documented. See [`docs/06-next-steps.md`](docs/06-next-steps.md).
 
-Tools on hand: iPhone BLE client, multimeter, 8-channel 24 MHz logic analyzer, FT232RL USB-UART board, CH341A programmer with 1.8 V adapter.
+Tools on hand: iPhone BLE client, DT9205A multimeter, MuseLab nanoDLA v1.2 logic analyzer with PulseView, FT232RL USB-UART board, CH341A programmer with 1.8 V adapter.
 
 A Korean write-up of the first stage is in [`blog/episode-01.md`](blog/episode-01.md) and on my blog (https://blog.naver.com/useryim/224397729672).
 
@@ -30,7 +31,7 @@ A Korean write-up of the first stage is in [`blog/episode-01.md`](blog/episode-0
 
 ## Project status
 
-**Current phase:** hardware architecture identified; firmware boot path and debug accessibility remain unknown.
+**Current phase** — Bench testing the disassembled watch. The original BLE observations predate disassembly.
 
 ### Confirmed / strongly supported
 
@@ -45,6 +46,7 @@ A Korean write-up of the first stage is in [`blog/episode-01.md`](blog/episode-0
 
 ### Still unknown
 
+- Whether the board boots reliably on the bench and which edge contact corresponds to button C
 - Where the production BLE firmware actually comes from: OTP, host-loaded RAM, or another serial source
 - Whether SWD/debug is enabled on the production watch
 - Which exposed factory pads map to SWDIO / SWCLK / reset / serial boot pins
@@ -77,8 +79,9 @@ The goal was **not** to turn the ABL-100 into a full smartwatch with message tex
 4. Physical teardown and PCB photography
 5. Identify the BLE SoC from package marking
 6. Re-evaluate earlier assumptions against the DA14531 documentation
-7. Plan non-destructive pad mapping and boot-traffic observation
-8. Only then consider SWD / UART experiments
+7. Compare supply voltages and candidate button contacts on the disassembled watch
+8. Configure PulseView and check whether the captured signal can be attributed to the board
+9. Pending work includes verifying the probe setup, mapping pads and observing startup activity
 
 ## Repository map
 
@@ -90,14 +93,18 @@ docs/
   04-chip-identification.md
   05-hypothesis-log.md
   06-next-steps.md
+  07-bench-log-2026-12-21.md
+  07-bench-log-2026-12-21.ko.md
 research/
   known-facts.md
   open-questions.md
   references.md
+  tools.md
 blog/
   episode-01.md
 hardware/
   README.md
+  2026-12-21/     measurements.csv, contact photo and PulseView screenshots
 ble/
   gatt-map.md
 ```
@@ -122,4 +129,4 @@ See [`research/references.md`](research/references.md).
 
 ---
 
-Work in progress. The next milestone is mapping candidate test pads and observing boot-time activity around the DA14531 before attempting any debugger connection.
+[Next experiments](docs/06-next-steps.md) begin with input checks and repeatable contact on the bench.

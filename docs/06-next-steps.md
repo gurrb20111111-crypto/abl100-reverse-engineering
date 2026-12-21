@@ -1,6 +1,13 @@
 # 06. Next experiments
 
-The next steps are intentionally ordered from least destructive to most invasive.
+The [21 December bench session](07-bench-log-2026-12-21.md) ended with about 3 V measured at the candidate supply pads and no verified capture from the watch.
+
+## Before mapping the board
+
+- Check CH0 against known LOW and HIGH levels with the watch isolated. Save both captures.
+- Secure the probes and verify continuity with all power sources disconnected.
+- Check the supply at the board under load. Record current separately and preserve the contact photo and reference point with the capture.
+- Repeat the measurement with the watch connected. Keep the [disconnected D0 screenshot](../hardware/2026-12-21/pulseview-unconnected-d0.webp) clearly labeled as a setup record.
 
 ## 1. Continuity-map exposed test pads
 
